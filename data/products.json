@@ -3,6 +3,55 @@
   "ftc_disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "items": [
     {
+      "code": "043",
+      "title": "공구함 싹 비워주는 자취 신박 공구 TOP3 (54핀 만능 소켓 · 무선 글루건 · LED 전동 드라이버)",
+      "category": "AI·IT가젯",
+      "badge": "TOP3 묶음",
+      "price_label": "3종 묶음 확인",
+      "affiliate_url": "https://link.coupang.com/a/i4n2F48yS4",
+      "thumbnail": "assets/thumb_043.jpg",
+      "keywords": [
+        "신박 공구",
+        "TOP3",
+        "만능 소켓",
+        "무선 글루건",
+        "전동 드라이버",
+        "자취 공구",
+        "43번"
+      ],
+      "created_at": "2026-11-20",
+      "summary_bullets": [
+        "1번 (028) 7~19mm 육각·나비볼트 호환 54핀 만능 매직 소켓 라쳇 렌치 3종",
+        "2번 (035) 30초 고속 예열 USB-C 충전 무선 글루건 및 스틱 10개입 세트",
+        "3번 (032) 7단 토크 조절 및 원형 LED 라이트 4V 무선 전동 드라이버 비트 30종"
+      ],
+      "verified_specs": [
+        "1번 54핀 만능 매직 소켓 3종 (7~19mm 규격 자동 맞춤 · 라쳇 렌치 및 드릴 어댑터 포함)",
+        "2번 무선 충전 글루건 세트 (30초 고속 예열 · USB-C 충전 · 스틱 10개입 포함)",
+        "3번 4V 무선 전동 드라이버 풀세트 (7단 토크 조절 · 전면 LED 라이트 · 비트 30종 하드케이스)"
+      ],
+      "detail_highlights": [],
+      "recommended_for": [],
+      "review_rating": 0.0,
+      "review_count": 0,
+      "review_pros": [
+        "가구 조립부터 소품 수리, 잡다한 볼트 체결까지 부피 큰 공구함 없이 3종으로 해결",
+        "초보자도 규격 찾거나 전선 걸릴 걱정 없이 바로 꺼내 쓰기 편한 구성"
+      ],
+      "review_cons": [
+        "54핀 소켓은 19mm 초과 대형 볼트나 고토크 자동차 정비 용도에는 전용 공구가 적합함",
+        "무선 글루건은 사용 직후 노즐이 뜨거우므로 세워 두고 식힌 뒤 보관해야 함"
+      ],
+      "source_product_url": "https://www.coupang.com/vp/products/7944980430",
+      "hands_on_tested": false,
+      "voice_profile": "tech_gadget",
+      "bundle_codes": [
+        "028",
+        "035",
+        "032"
+      ]
+    },
+    {
       "code": "042",
       "title": "굳이 살까 고민하다 정착한 자취 살림템 TOP3 (무선 진공포장기 · 듀오 그라인더 · 욕실 미니청소기)",
       "category": "생활·주방",
