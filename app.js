@@ -41,19 +41,38 @@
   let activeCategory = "전체";
   const urlParams = new URLSearchParams(window.location.search);
   const goCode = (urlParams.get("go") || "").trim();
+  const codesParam = (urlParams.get("codes") || "").trim();
+  let bundleFilterCodes = codesParam
+    ? codesParam.split(/[,\s]+/).map((c) => c.replace(/\D/g, "")).filter(Boolean).map((n) => String(parseInt(n, 10)))
+    : [];
   let query = urlParams.get("q") || goCode || "";
   let currentSharePack = null;
   let goTimer = null;
 
+  const TELEMETRY_URL = "https://pick-link-telemetry.jinni2k3.workers.dev/track";
   const userAgentStr = navigator.userAgent || "";
   const isMobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(userAgentStr);
   const isAndroidUa = /Android/i.test(userAgentStr);
   const isInAppUa = /YouTube|Instagram|KAKAOTALK|NAVER|FBAN|FBAV|Line|TikTok|musical_ly|BytedanceWebview/i.test(userAgentStr);
 
-  function coupangLinkAttrs() {
+  function trackTelemetry(ev, code) {
+    try {
+      if (window.location.protocol === "file:") return;
+      const qs = `?ev=${encodeURIComponent(ev || "pv")}&code=${encodeURIComponent(code || "")}&inapp=${isInAppUa ? "1" : "0"}`;
+      const target = TELEMETRY_URL + qs;
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(target);
+      } else {
+        fetch(target, { mode: "no-cors", keepalive: true }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  function coupangLinkAttrs(code) {
+    const trackAttr = code ? ` data-track-code="${escapeHtml(code)}"` : "";
     return isMobileUa
-      ? 'target="_self" rel="sponsored"'
-      : 'target="_blank" rel="noopener noreferrer sponsored"';
+      ? `target="_self" rel="sponsored"${trackAttr}`
+      : `target="_blank" rel="noopener noreferrer sponsored"${trackAttr}`;
   }
 
   function findBackupsForCode(code) {
@@ -129,13 +148,34 @@
   }
 
   function renderItems() {
-    const hasQuery = Boolean(query.trim());
+    const hasQuery = Boolean(query.trim()) || bundleFilterCodes.length > 0;
     clearSearchBtn.hidden = !hasQuery;
     if (resultCount) resultCount.hidden = hasQuery;
-    const filtered = allItems
+    let filtered = allItems
       .filter((item) => activeCategory === "전체" || item.category === activeCategory)
-      .filter((item) => matchesQuery(item, query))
-      .sort((a, b) => parseInt(b.code, 10) - parseInt(a.code, 10));
+      .filter((item) => {
+        if (bundleFilterCodes.length > 0 && !query.trim()) {
+          return bundleFilterCodes.includes(String(parseInt(item.code, 10)));
+        }
+        return matchesQuery(item, query);
+      })
+      .sort((a, b) => {
+        if (bundleFilterCodes.length > 0 && !query.trim()) {
+          return bundleFilterCodes.indexOf(String(parseInt(a.code, 10))) - bundleFilterCodes.indexOf(String(parseInt(b.code, 10)));
+        }
+        return parseInt(b.code, 10) - parseInt(a.code, 10);
+      });
+
+    // If single query matches a TOP3 bundle item, expand its child products directly underneath for 1-tap checkout
+    if (filtered.length === 1 && Array.isArray(filtered[0].bundle_codes) && filtered[0].bundle_codes.length > 0) {
+      const childNums = filtered[0].bundle_codes.map((c) => String(parseInt(c, 10)));
+      const children = childNums
+        .map((num) => allItems.find((it) => String(parseInt(it.code, 10)) === num))
+        .filter(Boolean);
+      if (children.length > 0) {
+        filtered = children;
+      }
+    }
 
     resultCount.textContent = `${filtered.length}건`;
 
@@ -154,11 +194,26 @@
             ? window.location.origin
             : config.hub_url || "https://pick-link.pages.dev"
         ).replace(/\/$/, "");
-        const directUrl = `${hubBase}/?q=${encodeURIComponent(item.code)}`;
-        const linkAttrs = coupangLinkAttrs();
-        const cta = isLiveCoupang
-          ? `<a class="cta-btn" href="${escapeHtml(url)}" ${linkAttrs}>쿠팡에서 최저가·재고 바로 보기</a>`
+        const isBundle = Array.isArray(item.bundle_codes) && item.bundle_codes.length > 0;
+        const directUrl = isBundle
+          ? `${hubBase}/?codes=${encodeURIComponent(item.bundle_codes.join(","))}`
+          : `${hubBase}/?q=${encodeURIComponent(item.code)}`;
+        const linkAttrs = coupangLinkAttrs(item.code);
+        let cta = isLiveCoupang
+          ? `<a class="cta-btn" href="${escapeHtml(url)}" ${linkAttrs}>쿠팡에서 실시간 할인가·재고 보기</a>`
           : `<span class="cta-btn is-pending">제휴 링크 연동 준비 중</span>`;
+        if (isBundle) {
+          const bundleBtns = item.bundle_codes
+            .map((bc, bIdx) => {
+              const child = allItems.find((it) => String(parseInt(it.code, 10)) === String(parseInt(bc, 10)));
+              if (!child || !String(child.affiliate_url || "").startsWith("https://link.coupang.com/")) return "";
+              const shortLbl = String(child.title || "").split("(")[0].trim().slice(0, 22);
+              return `<a class="cta-btn" href="${escapeHtml(child.affiliate_url)}" ${coupangLinkAttrs(child.code)}>${bIdx + 1}번 (${escapeHtml(child.code)}) ${escapeHtml(shortLbl)} 보러가기</a>`;
+            })
+            .filter(Boolean)
+            .join("");
+          if (bundleBtns) cta = bundleBtns;
+        }
 
         const itemBackups = findBackupsForCode(item.code);
         const readyBackup = itemBackups.find(
@@ -192,8 +247,9 @@
             `<span class="code-pill">NO. ${escapeHtml(item.code)}</span>` +
             (item.badge ? `<span class="badge-pill">${escapeHtml(item.badge)}</span>` : "") +
           `</div>`;
-        const thumbHtml = isLiveCoupang
-          ? `<a class="hero-thumb-link" href="${escapeHtml(url)}" ${linkAttrs} aria-label="${escapeHtml(item.title)} 바로가기">
+        const thumbHref = isBundle ? directUrl : url;
+        const thumbHtml = (isLiveCoupang || isBundle)
+          ? `<a class="hero-thumb-link" href="${escapeHtml(thumbHref)}" ${isBundle ? 'target="_self"' : linkAttrs} aria-label="${escapeHtml(item.title)} 바로가기">
                <img src="${thumbSrc || FALLBACK_SVG}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.src='${FALLBACK_SVG}'">
                ${overlayBadges}
              </a>`
@@ -201,17 +257,18 @@
                <img src="${thumbSrc || FALLBACK_SVG}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.src='${FALLBACK_SVG}'">
                ${overlayBadges}
              </div>`;
-        const titleHtml = isLiveCoupang
-          ? `<a class="card-title-link" href="${escapeHtml(url)}" ${linkAttrs}>${escapeHtml(item.title)}</a>`
+        const titleHtml = (isLiveCoupang || isBundle)
+          ? `<a class="card-title-link" href="${escapeHtml(thumbHref)}" ${isBundle ? 'target="_self"' : linkAttrs}>${escapeHtml(item.title)}</a>`
           : escapeHtml(item.title);
         const cleanVolatileReviewText = (v) =>
           String(v || "")
-            .replace(/\s*\([^)]*(?:평점|별점|후기|구매평|만족)[^)]*\)/g, "")
+            .replace(/\s*\([^)]*(?:평점|별점|후기|구매평|만족|원|할인)[^)]*\)/g, "")
             .replace(/^[0-9][0-9,]*\s*(?:여\s*)?(?:개|건)\s*(?:실구매\s*)?(?:후기|구매평|리뷰)(?:\([^)]*\))?\s*기준\s*/g, "")
+            .replace(/\b\d[\d,]*\s*(?:만\s*원대?|천\s*원대?|원대?)\b/g, "할인가")
             .replace(/\s{2,}/g, " ")
             .trim();
         const specs = []
-          .concat(item.verified_specs || [], item.detail_highlights || [])
+          .concat(item.verified_specs || [], (item.detail_highlights || []).map(cleanVolatileReviewText))
           .filter((v, i, arr) => v && arr.indexOf(v) === i);
         const recFor = item.recommended_for || [];
         const pros = (item.review_pros || []).map(cleanVolatileReviewText).filter(Boolean);
@@ -311,6 +368,7 @@
 
   clearSearchBtn.addEventListener("click", () => {
     query = "";
+    bundleFilterCodes = [];
     searchInput.value = "";
     searchInput.focus();
     renderItems();
@@ -444,7 +502,7 @@
       return;
     }
     const goLinksHtml =
-      `<a class="btn btn-primary" href="${escapeHtml(url)}" ${coupangLinkAttrs()}>지금 바로 이동</a>` +
+      `<a class="btn btn-primary" href="${escapeHtml(url)}" ${coupangLinkAttrs(match.code)}>지금 바로 이동</a>` +
       `<button id="cancelGoBtn" type="button" class="btn btn-secondary">자동 이동 취소</button>`;
     const inAppGoNote = isInAppUa
       ? `<p class="go-banner-sub">인앱 브라우저에서 앱 연결이 멈추면 외부 브라우저(Chrome·Safari)에서 열어 주세요.</p>`
@@ -457,6 +515,7 @@
     goRedirectBanner.hidden = false;
     const cancelBtn = document.getElementById("cancelGoBtn");
     goTimer = setTimeout(() => {
+      trackTelemetry("click", match.code);
       window.location.href = url;
     }, 1200);
     if (cancelBtn) {
@@ -563,8 +622,17 @@
     }
   });
 
+  document.addEventListener("click", (e) => {
+    const trackedLink = e.target.closest("a[data-track-code]");
+    if (trackedLink) {
+      const code = trackedLink.getAttribute("data-track-code") || "";
+      trackTelemetry("click", code);
+    }
+  });
+
   renderChips();
   renderItems();
+  trackTelemetry("pv", goCode || codesParam || query || "home");
   initGoRedirect(goCode);
   refreshRemoteCatalog();
 })();

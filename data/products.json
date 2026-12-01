@@ -3,6 +3,104 @@
   "ftc_disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "items": [
     {
+      "code": "042",
+      "title": "굳이 살까 고민하다 정착한 자취 살림템 TOP3 (무선 진공포장기 · 듀오 그라인더 · 욕실 미니청소기)",
+      "category": "생활·주방",
+      "badge": "TOP3 묶음",
+      "price_label": "3종 묶음 확인",
+      "affiliate_url": "https://link.coupang.com/a/i6fmKTgzyS",
+      "thumbnail": "assets/thumb_042.jpg",
+      "keywords": [
+        "자취 살림템",
+        "TOP3",
+        "무선 진공포장기",
+        "전동 그라인더",
+        "욕실 미니청소기",
+        "살림꿀템",
+        "42번"
+      ],
+      "created_at": "2026-11-20",
+      "summary_bullets": [
+        "1번 (031) 진공·밀봉·커팅·에어펌프 4in1 무선 핸디형 진공포장기",
+        "2번 (038) 소금·후추 양방향 원터치 USB-C 전자동 그라인더",
+        "3번 (040) 브러시 5종 구성 IPX5 생활방수 무선 욕실 미니청소기"
+      ],
+      "verified_specs": [
+        "1번 무선 핸디형 진공포장기 (진공·밀봉·커팅·에어펌프 4in1 · USB-C 충전)",
+        "2번 양방향 전자동 소금후추 그라인더 (75ml 듀얼 챔버 · 원터치 한 손 작동)",
+        "3번 무선 욕실 미니청소기 (교체 브러시 5종 · IPX5 생활방수 · 원터치 회전)"
+      ],
+      "detail_highlights": [],
+      "recommended_for": [],
+      "review_rating": 0.0,
+      "review_count": 0,
+      "review_pros": [
+        "주방 식재료 보관부터 요리 간 맞추기, 욕실 물때 청소까지 일상 반복 노동 절감",
+        "세 제품 모두 무선 충전식으로 선 걸림 없이 보관과 사용이 간편함"
+      ],
+      "review_cons": [
+        "진공포장기는 국물이 많은 식재료의 경우 입구 물기를 닦고 밀봉하는 편이 깔끔함",
+        "욕실 청소기는 생활방수 등급이므로 본체를 물에 완전히 담그는 사용은 피해야 함"
+      ],
+      "source_product_url": "https://www.coupang.com/vp/products/6685817155",
+      "hands_on_tested": false,
+      "voice_profile": "living_home",
+      "bundle_codes": [
+        "031",
+        "038",
+        "040"
+      ]
+    },
+    {
+      "code": "041",
+      "title": "광고 보고 거르려다 알아본 차량 신박템 TOP3 (진공 거치대 · 비상탈출 망치 · 앞유리 HUD)",
+      "category": "데스크·차량",
+      "badge": "TOP3 묶음",
+      "price_label": "3종 묶음 확인",
+      "affiliate_url": "https://link.coupang.com/a/i58PIvwEO4",
+      "thumbnail": "assets/thumb_041.jpg",
+      "keywords": [
+        "차량 신박템",
+        "TOP3",
+        "진공 거치대",
+        "비상탈출 망치",
+        "앞유리 HUD",
+        "차량용품",
+        "41번"
+      ],
+      "created_at": "2026-11-20",
+      "summary_bullets": [
+        "1번 (033) 다이얼 진공 흡착 360도 맥세이프 차량용 거치대",
+        "2번 (037) 스프링식 텅스텐 핀 비상탈출 망치 및 안전벨트 커터 2개입",
+        "3번 (039) 앞유리 주행 속도 투영 원케이블 헤드업 디스플레이"
+      ],
+      "verified_specs": [
+        "1번 진공 흡착 다이얼 거치대 (360도 각도 조절 · 유리/대시보드 장착)",
+        "2번 비상탈출 망치 2개입 (스프링식 텅스텐 핀 · 안전벨트 커터 일체형)",
+        "3번 앞유리 속도 투영 HUD (OBD2 원케이블 · 밤낮 자동 밝기 조절)"
+      ],
+      "detail_highlights": [],
+      "recommended_for": [],
+      "review_rating": 0.0,
+      "review_count": 0,
+      "review_pros": [
+        "세 제품 모두 별도 공구 없이 차량에 바로 두고 쓸 수 있는 구성",
+        "운전 시야 확보와 비상 대비를 한 번에 챙기는 실속 조합"
+      ],
+      "review_cons": [
+        "HUD는 차량 OBD2 단자 호환 여부를 먼저 확인하는 편이 안전함",
+        "진공 거치대는 굴곡이 심한 대시보드보다 매끄러운 면에서 흡착력이 가장 안정적임"
+      ],
+      "source_product_url": "https://www.coupang.com/vp/products/1292198041",
+      "hands_on_tested": false,
+      "voice_profile": "tech_gadget",
+      "bundle_codes": [
+        "033",
+        "037",
+        "039"
+      ]
+    },
+    {
       "code": "040",
       "title": "보아르 워시스핀C 욕실 무선 미니청소기 화이트 (VCL-031WH · 브러쉬 5종 · IPX5 생활방수)",
       "category": "생활·주방",
