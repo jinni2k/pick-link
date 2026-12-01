@@ -3,6 +3,55 @@
   "ftc_disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "items": [
     {
+      "code": "045",
+      "title": "겨울 한파 전에 챙겨두는 난방비 절약 방한 꿀템 TOP3 (자석 방풍커튼 · LED 보풀제거기 · PTC 온풍기)",
+      "category": "겨울·방한",
+      "badge": "TOP3 묶음",
+      "price_label": "3종 묶음 확인",
+      "affiliate_url": "https://link.coupang.com/a/iVw4tqc3oW",
+      "thumbnail": "assets/thumb_045.jpg",
+      "keywords": [
+        "겨울 방한",
+        "TOP3",
+        "현관 방풍커튼",
+        "보풀제거기",
+        "PTC 온풍기",
+        "난방비 절약",
+        "45번"
+      ],
+      "created_at": "2026-11-20",
+      "summary_bullets": [
+        "1번 (015) 양손에 짐 들고 지나가도 자동 밀착되는 양문형 자석 현관 방풍 커튼",
+        "2번 (016) 배터리 잔량 LED 표시 USB-C 충전식 6중날 니트 보풀제거기",
+        "3번 (022) 다이얼 돌리면 바로 따뜻해지는 책상·발밑용 PTC 써큘레이터 온풍기"
+      ],
+      "verified_specs": [
+        "1번 양문형 자석 현관 방풍 커튼 (100x220cm 엠보싱 단열 · 자동 자석 닫힘)",
+        "2번 충전식 6중날 LED 보풀제거기 (디지털 배터리 표시 · USB-C 충전 · 3단계 조절)",
+        "3번 PTC 써큘레이터형 헤드 온풍기 (즉시 발열 세라믹 히터 · 각도 조절 · 전도 차단)"
+      ],
+      "detail_highlights": [],
+      "recommended_for": [],
+      "review_rating": 0.0,
+      "review_count": 0,
+      "review_pros": [
+        "현관 외풍 차단부터 겨울 니트 관리, 책상 밑 냉기 해소까지 겨울 필수 고민 3가지를 한 번에 해결",
+        "설치와 사용이 간단해 자취방·원룸·사무실 어디서나 바로 활용하기 좋은 조합"
+      ],
+      "review_cons": [
+        "현관 방풍 커튼은 부착 전 문틀 먼지와 유분을 닦아야 벨크로 접착력이 오래 유지됨",
+        "온풍기는 콘센트 단독 사용을 권장하며 가연성 물체와 안전 거리를 두고 사용해야 함"
+      ],
+      "source_product_url": "https://www.coupang.com/vp/products/6892555233?itemId=16551426451&vendorItemId=96099084825",
+      "hands_on_tested": false,
+      "voice_profile": "winter_daily",
+      "bundle_codes": [
+        "015",
+        "016",
+        "022"
+      ]
+    },
+    {
       "code": "044",
       "title": "안 써본 사람은 몰랐던 집안 관리 신박템 TOP3 (양면 유리창 청소기 · 초음파 세척기 · 레이저 온도계)",
       "category": "생활·주방",
